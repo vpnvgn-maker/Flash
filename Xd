@@ -3,38 +3,412 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Biochemistry for Medical - Flashcards</title>
+
+<title>Biochemistry Flashcards</title>
 
 <style>
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    min-height: 100vh;
+    color: #222;
+}
+
+header {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+header p {
+    margin: 8px 0 0;
+    color: #777;
+}
+
+.container {
+    width: 90%;
+    max-width: 650px;
+    margin: 30px auto;
+}
+
+.progress {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #666;
+}
+
+/* FLASHCARD */
+
+.card {
+    width: 100%;
+    height: 380px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+    text-align: center;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.card-front h2 {
+    font-size: 25px;
+    line-height: 1.4;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+}
+
+.card-back p {
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.category {
+    background: #e8edff;
+    color: #4b5fd5;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.hint {
+    color: #999;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.prev {
+    background: #ddd;
+}
+
+.next {
+    background: #2563eb;
+    color: white;
+}
+
+.random {
+    background: #7c3aed;
+    color: white;
+}
+
+.know {
+    background: #16a34a;
+    color: white;
+}
+
+.dontknow {
+    background: #dc2626;
+    color: white;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .container {
+        margin-top: 20px;
     }
 
-    body {
-        font-family: Arial, sans-serif;
-        background: #f4f6fb;
-        color: #222;
-        min-height: 100vh;
+    .card {
+        height: 420px;
     }
 
-    header {
-        background: #ffffff;
-        padding: 20px;
-        text-align: center;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    .card-front h2 {
+        font-size: 21px;
     }
 
-    header h1 {
-        font-size: 24px;
-        margin-bottom: 5px;
+    .card-back p {
+        font-size: 17px;
     }
 
-    header p {
-        color: #666;
-        font-size: 14px;
-    }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🧬 Biochemistry for Medical</h1>
+
+<p>Medical Biochemistry Flashcards</p>
+
+</header>
+
+
+<div class="container">
+
+<div class="progress" id="progress">
+Card 1 / 20
+</div>
+
+
+<div class="card" id="flashcard" onclick="flipCard()">
+
+<div class="card-inner">
+
+
+<!-- FRONT -->
+
+<div class="card-front">
+
+<div class="category" id="category">
+Amino Acids
+</div>
+
+<h2 id="question">
+What is the primary structure of a protein?
+</h2>
+
+<div class="hint">
+Tap the card to reveal the answer
+</div>
+
+</div>
+
+
+<!-- BACK -->
+
+<div class="card-back">
+
+<div class="category">
+Answer
+</div>
+
+<h2 id="answerTitle">
+Primary Structure
+</h2>
+
+<p id="answer">
+The specific linear sequence of amino acids in a polypeptide chain, linked by peptide bonds.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<div class="buttons">
+
+<button class="prev" onclick="previousCard(event)">
+← Previous
+</button>
+
+<button class="random" onclick="randomCard(event)">
+🔀 Random
+</button>
+
+<button class="next" onclick="nextCard(event)">
+Next →
+</button>
+
+</div>
+
+
+<div class="buttons">
+
+<button class="dontknow" onclick="dontKnow(event)">
+❌ Don't Know
+</button>
+
+<button class="know" onclick="know(event)">
+✅ Know
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+const flashcards = [
+
+{
+category: "Amino Acids",
+question: "What is the primary structure of a protein?",
+answerTitle: "Primary Structure",
+answer: "The specific linear sequence of amino acids in a polypeptide chain, linked by peptide bonds."
+},
+
+{
+category: "Protein",
+question: "What stabilizes the secondary structure of proteins?",
+answerTitle: "Hydrogen Bonds",
+answer: "Hydrogen bonds between peptide backbone groups stabilize alpha-helices and beta-sheets."
+},
+
+{
+category: "Protein",
+question: "What are the two major types of secondary protein structure?",
+answerTitle: "Alpha-helix and Beta-sheet",
+answer: "The two major secondary structures are the alpha-helix and beta-pleated sheet."
+},
+
+{
+category: "Enzymes",
+question: "What is an enzyme?",
+answerTitle: "Enzyme",
+answer: "A biological catalyst that increases the rate of a biochemical reaction without being consumed."
+},
+
+{
+category: "Enzymes",
+question: "What is Km?",
+answerTitle: "Michaelis Constant",
+answer: "Km is the substrate concentration at which the reaction velocity reaches half of Vmax."
+},
+
+{
+category: "Enzymes",
+question: "What happens to Km and Vmax during competitive inhibition?",
+answerTitle: "Competitive Inhibition",
+answer: "Km increases while Vmax remains unchanged."
+},
+
+{
+category: "Carbohydrates",
+question: "Where does glycolysis occur?",
+answerTitle: "Glycolysis",
+answer: "Glycolysis occurs in the cytosol of the cell."
+},
+
+{
+category: "Carbohydrates",
+question: "What is the net ATP production of glycolysis?",
+answerTitle: "Glycolysis",
+answer: "Glycolysis produces a net gain of 2 ATP per glucose molecule."
+},
+
+{
+category: "TCA Cycle",
+question: "Where does the TCA cycle occur?",
+answerTitle: "TCA Cycle",
+answer: "The TCA cycle occurs primarily in the mitochondrial matrix."
+},
+
+{
+category: "TCA Cycle",
+question: "What molecule enters the TCA cycle?",
+answerTitle: "Acetyl-CoA",
+answer: "Acetyl-CoA combines with oxaloacetate to form citrate, initiating the TCA cycle."
+},
+
+{
+category: "Electron Transport Chain",
+question: "Where is the electron transport chain located?",
+answerTitle: "Electron Transport Chain",
+answer: "The electron transport chain is located in the inner mitochondrial membrane."
+},
+
+{
+category: "Electron Transport Chain",
+question: "What is the final electron acceptor in the electron transport chain?",
+answerTitle: "Oxygen",
+answer: "Oxygen is the final electron acceptor and is reduced to water."
+},
+
+{
+category: "Lipids",
+question: "What is the major function of triglycerides?",
+answerTitle: "Triglycerides",
+answer: "Triglycerides are an important form of energy storage."
+},
+
+{
+category: "Lipids",
+question: "What does LDL mainly transport?",
+answerTitle: "LDL",
+answer: "LDL transports cholesterol from the liver to peripheral tissues."
+},
+
+{
+category: "Lipids",
+question: "What is the main function of HDL?",
+answerTitle: "HDL",
+answer: "HDL participates in reverse cholesterol transport, carrying cholesterol toward the liver."
+},
+
+{
+category: "Molecular Biology",
+question: "What is the function of mRNA?",
+answerTitle: "mRNA",
+answer: "mRNA carries genetic information from DNA to ribosomes for protein synthesis."
+},
+
+{
+category: "Molecular Biology",
+question: "What is the function of tRNA?",
+answerTitle: "tRNA",
+answer: "tRNA carries specific amino acids to the ribosome during protein synthesis."    }
 
     .container {
         max-width: 700px;
