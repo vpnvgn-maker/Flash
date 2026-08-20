@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biochemistry for Medical - Flashcards</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6fb;
+        color: #222;
+        min-height: 100vh;
+    }
+
+    header {
+        background: #ffffff;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    header h1 {
+        font-size: 24px;
+        margin-bottom: 5px;
+    }
+
+    header p {
+        color: #666;
+        font-size: 14px;
+    }
+
+    .container {
+        max-width: 700px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    .progress {
+        text-align: center;
+        margin-bottom: 15px;
+        color: #555;
+        font-size: 14px;
+    }
+
+    .card {
+        width: 100%;
+        height: 380px;
+        perspective: 1000px;
+        cursor: pointer;
+        margin-bottom: 25px;
+    }
+
+    .card-inner {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transition: transform 0.6s;
+        transform-style: preserve-3d;
+    }
+
+    .card.flipped .card-inner {
+        transform: rotateY(180deg);
+    }
+
+    .card-front,
+    .card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 20px;
+        background: white;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        padding: 35px;
+        text-align: center;
+    }
+
+    .card-front h2 {
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .card-front span {
+        color: #888;
+        font-size: 14px;
+    }
+
+    .card-back {
+        transform: rotateY(180deg);
+    }
+
+    .card-back h3 {
+        color: #555;
+        margin-bottom: 15px;
+    }
+
+    .card-back p {
+        font-size: 19px;
+        line-height: 1.6;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    button {
+        border: none;
+        border-radius: 12px;
+        padding: 13px 20px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+    }
+
+    .prev {
+        background: #e5e7eb;
+    }
+
+    .next {
+        background: #2563eb;
+        color: white;
+    }
+
+    .random {
+        background: #7c3aed;
+        color: white;
+    }
+
+    .know {
+        background: #16a34a;
+        color: white;
+    }
+
+    .dontknow {
+        background: #dc2626;
+        color: white;
+    }
+
+    .category {
+        display: inline-block;
+        background: #eef2ff;
+        color: #4f46e5;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+
+    @media (max-width: 600px) {
+        .container {
+            margin: 15px auto;
+            padding: 15px;
+        }
+
+        .card {
+            height: 420px;
+        }
+
+        .card-front h2 {
+            font-size: 21px;
+        }
+
+        .card-back p {
+            font-size: 17px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🧬 Biochemistry for Medical</h1>
+    <p>Medical Biochemistry Flashcards</p>
+</header>
+
+<div class="container">
+
+    <div class="progress" id="progress">
+        Card 1 / 20
+    </div>
+
+    <div class="card" id="flashcard" onclick="flipCard()">
+
+        <div class="card-inner">
+
+            <div class="card-front">
+                <div class="category" id="categoryFront">
+                    Amino Acids
+                </div>
+
+                <h2 id="question">
+                    What is the primary structure of a protein?
+                </h2>
+
+                <span>👆 Tap to reveal answer</span>
+            </div>
+
+            <div class="card-back">
+
+                <div class="category">
+                    Answer
+                </div>
+
+                <h3 id="answerTitle">
+                    Primary Structure
+                </h3>
+
+                <p id="answer">
+                    The primary structure is the specific linear sequence of amino acids in a polypeptide chain, linked by peptide bonds.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="buttons">
+
+        <button class="prev" onclick="previousCard(event)">
+            ← Previous
+        </button>
+
+        <button class="random" onclick="randomCard(event)">
+            🔀 Random
+        </button>
+
+        <button class="next" onclick="nextCard(event)">
+            Next →
+        </button>
+
+    </div>
+
+    <br>
+
+    <div class="buttons">
+
+        <button class="dontknow" onclick="dontKnow(event)">
+            ❌ Don't know
+        </button>
+
+        <button class="know" onclick="know(event)">
+            ✅ Know
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const flashcards = [
+
+    {
+        category: "Amino Acids",
+        question: "What is the primary structure of a protein?",
+        answerTitle: "Primary Structure",
+        answer: "The specific linear sequence of amino acids in a polypeptide chain, linked by peptide bonds."
+    },
+
+    {
+        category: "Amino Acids",
+        question: "Which amino acids are essential amino acids?",
+        answerTitle: "Essential Amino Acids",
+        answer: "Amino acids that cannot be synthesized adequately by the body and therefore must be obtained from the diet."
+    },
+
+    {
+        category: "Protein",
+        question: "What type of bond stabilizes the primary structure of proteins?",
+        answerTitle: "Peptide Bond",
+        answer: "A covalent peptide bond forms between the carboxyl group of one amino acid and the amino group of another."
+    },
+
+    {
+        category: "Protein",
+        question: "What stabilizes the secondary structure of proteins?",
+        answerTitle: "Hydrogen Bonds",
+        answer: "Hydrogen bonds between the peptide backbone stabilize α-helices and β-sheets."
+    },
+
+    {
+        category: "Protein",
+        question: "What are the two major types of secondary protein structure?",
+        answerTitle: "α-helix and β-sheet",
+        answer: "The major secondary structures are the α-helix and β-pleated sheet."
+    },
+
+    {
+        category: "Enzymes",
+        question: "What is an enzyme?",
+        answerTitle: "Enzyme",
+        answer: "A biological catalyst that increases the rate of a biochemical reaction without being consumed."
+    },
+
+    {
+        category: "Enzymes",
+        question: "What is the Michaelis constant (Km)?",
+        answerTitle: "Km",
+        answer: "Km is the substrate concentration at which the reaction velocity reaches half of Vmax. A lower Km generally indicates higher substrate affinity."
+    },
+
+    {
+        category: "Enzymes",
+        question: "What is competitive inhibition?",
+        answerTitle: "Competitive Inhibition",
+        answer: "An inhibitor competes with the substrate for the enzyme's active site. Vmax remains unchanged, while Km increases."
+    },
+
+    {
+        category: "Carbohydrates",
+        question: "What is the main function of glucose in the human body?",
+        answerTitle: "Glucose",
+        answer: "Glucose is an important energy source, especially for the brain and red blood cells."
+    },
+
+    {
+        category: "Carbohydrates",
+        question: "Where does glycolysis occur?",
+        answerTitle: "Glycolysis",
+        answer: "Glycolysis occurs in the cytoplasm (cytosol) of cells."
+    },
+
+    {
+        category: "Carbohydrates",
+        question: "What is the net ATP production of glycolysis per glucose molecule?",
+        answerTitle: "Glycolysis",
+        answer: "Glycolysis produces a net gain of 2 ATP and 2 NADH per glucose molecule."
+    },
+
+    {
+        category: "TCA Cycle",
+        question: "Where does the TCA cycle occur?",
+        answerTitle: "TCA Cycle",
+        answer: "The TCA cycle occurs primarily in the mitochondrial matrix."
+    },
+
+    {
+        category: "TCA Cycle",
+        question: "What is the main purpose of the TCA cycle?",
+        answerTitle: "TCA Cycle",
+        answer: "It oxidizes acetyl-CoA and generates NADH and FADH₂, which provide electrons for oxidative phosphorylation."
+    },
+
+    {
+        category: "Electron Transport Chain",
+        question: "Where does the electron transport chain occur?",
+        answerTitle: "Electron Transport Chain",
+        answer: "The electron transport chain is located in the inner mitochondrial membrane."
+    },
+
+    {
+        category: "Electron Transport Chain",
+        question: "What is the final electron acceptor in the electron transport chain?",
+        answerTitle: "Oxygen",
+        answer: "Molecular oxygen (O₂) is the final electron acceptor and is reduced to water."
+    },
+
+    {
+        category: "Lipids",
+        question: "What is the major function of triglycerides?",
+        answerTitle: "Triglycerides",
+        answer: "Triglycerides are an important form of energy storage and provide a concentrated source of metabolic energy."
+    },
+
+    {
+        category: "Lipids",
+        question: "What is the main function of LDL?",
+        answerTitle: "LDL",
+        answer: "LDL transports cholesterol from the liver to peripheral tissues. Elevated LDL is associated with increased risk of atherosclerosis."
+    },
+
+    {
+        category: "Lipids",
+        question: "What is the main function of HDL?",
+        answerTitle: "HDL",
+        answer: "HDL participates in reverse cholesterol transport, carrying cholesterol from peripheral tissues back toward the liver."
+    },
+
+    {
+        category: "Molecular Biology",
+        question: "What is the function of mRNA?",
+        answerTitle: "mRNA",
+        answer: "Messenger RNA carries genetic information from DNA to ribosomes for protein synthesis."
+    },
+
+    {
+        category: "Molecular Biology",
+        question: "What is the function of tRNA?",
+        answerTitle: "tRNA",
+        answer: "Transfer RNA carries specific amino acids to the ribosome and recognizes codons on mRNA through its anticodon."
+    }
+
+];
+
+
+let currentCard = 0;
+
+
+function updateCard() {
+
+    const card = document.getElementById("flashcard");
+
+    card.classList.remove("flipped");
+
+    document.getElementById("categoryFront").textContent =
+        flashcards[currentCard].category;
+
+    document.getElementById("question").textContent =
+        flashcards[currentCard].question;
+
+    document.getElementById("answerTitle").textContent =
+        flashcards[currentCard].answerTitle;
+
+    document.getElementById("answer").textContent =
+        flashcards[currentCard].answer;
+
+    document.getElementById("progress").textContent =
+        `Card ${currentCard + 1} / ${flashcards.length}`;
+}
+
+
+function flipCard() {
+
+    document
+        .getElementById("flashcard")
+        .classList.toggle("flipped");
+
+}
+
+
+function nextCard(event) {
+
+    event.stopPropagation();
+
+    currentCard++;
+
+    if (currentCard >= flashcards.length) {
+        currentCard = 0;
+    }
+
+    updateCard();
+
+}
+
+
+function previousCard(event) {
+
+    event.stopPropagation();
+
+    currentCard--;
+
+    if (currentCard < 0) {
+        currentCard = flashcards.length - 1;
+    }
+
+    updateCard();
+
+}
+
+
+function randomCard(event) {
+
+    event.stopPropagation();
+
+    let randomIndex;
+
+    do {
+        randomIndex =
+            Math.floor(Math.random() * flashcards.length);
+    }
+    while (randomIndex === currentCard && flashcards.length > 1);
+
+    currentCard = randomIndex;
+
+    updateCard();
+
+}
+
+
+function know(event) {
+
+    event.stopPropagation();
+
+    alert("✅ Good job! Keep going!");
+
+    nextCard(event);
+
+}
+
+
+function dontKnow(event) {
+
+    event.stopPropagation();
+
+    alert("📚 No problem! Review this card again.");
+
+}
+
+
+updateCard();
+
+</script>
+
+</body>
+</html>
